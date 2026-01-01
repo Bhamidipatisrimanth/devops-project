@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DevOps Project</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 20px;
+        }
+        button:hover { opacity: 0.8; }
+        #result { margin-top: 20px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 DevOps Complete Project</h1>
+        <p>Frontend Container Running</p>
+        <button onclick="testBackend()">Test Backend</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        async function testBackend() {
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                document.getElementById('result').innerHTML = 
+                    '✅ Backend: ' + data.message + '<br>Container: ' + data.container;
+            } catch (error) {
+                document.getElementById('result').innerHTML = '❌ Error: ' + error;
+            }
+        }
+    </script>
+</body>
+</html>
